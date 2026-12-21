@@ -41,16 +41,42 @@ Avoid:
 
 | Where | Tool |
 | --- | --- |
-| macOS host | `screencapture -x -o -l <window-id>`; get the window ID from `CGWindowListCopyWindowInfo`. The calling process needs Screen Recording permission. |
+| macOS host | `screencapture -x -o -l <window-id> out.png`; see [the window ID on macOS](#macos-window-id). The calling process needs Screen Recording permission. |
+| Windows host | `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$SKILL_DIR\scripts\capture_window.ps1" -Title "<part of the title>" -Out out.png`; add `-WithDialogs` when an open dialog or menu is missing from the image |
 | Linux guest, X11 | `import -window <id> out.png` (ImageMagick) with the ID from `xdotool search --onlyvisible --class <app>`; `import -window root` for the full guest screen |
 | Linux guest, Wayland | Switch the display manager to Xorg first (`WaylandEnable=false` in GDM) when scripted capture or `xdotool` is needed |
 | Agent computer use | The tool's own screenshot; crop a working copy to the target window |
 
 A capture of a VM window from the host shows the guest frame and its title; a capture from inside the guest shows only guest windows. Use the host capture when the virtualization product or guest name matters, and the guest capture for terminals and applications.
 
+These captures work while the window is behind others. For a page, start a browser window of your own with a temporary profile, so the user's tabs, bookmarks, and account stay out of the picture.
+
+<a id="macos-window-id"></a>
+#### The window ID on macOS
+
+For Terminal, the AppleScript window ID is the one `screencapture` takes. Run the experiment in a window you opened, including `ssh` into a VM or server, and capture that window:
+
+```bash
+id=$(osascript -e 'tell application "Terminal"
+  set t to do script "cd /path/to/lab; clear"
+  delay 1
+  return id of (first window whose tabs contains t)
+end tell')
+osascript -e "tell application \"Terminal\" to do script \"ls -l\" in (first window whose id is $id)"
+screencapture -x -o -l "$id" 01-list.png
+```
+
+For any other program, list its windows with Swift, which needs no extra package:
+
+```bash
+swift -e 'import CoreGraphics
+for w in CGWindowListCopyWindowInfo([.optionAll], kCGNullWindowID) as! [[String: Any]] where w["kCGWindowOwnerName"] as? String == "Wireshark" && w["kCGWindowLayer"] as? Int == 0 {
+  print(w["kCGWindowNumber"]!, w["kCGWindowName"] ?? "", w["kCGWindowBounds"]!) }'
+```
+
 ### Prepare the screen before capturing
 
-- Size the terminal so the whole result fits: about 90–110 columns, 25–35 rows, a 12 pt monospace font. Enlarge the window rather than shrinking the font.
+- Size the window to its content before capturing, so that nothing needs cropping: a terminal of 90–110 columns, as many rows as the result fills, and a 12 pt monospace font; a browser window just larger than the part of the page that matters. Enlarge the window rather than shrinking the font.
 - Close update notifiers, welcome wizards, and notification banners. On Ubuntu, set `Prompt=never` in `/etc/update-manager/release-upgrades` and mark first-run setup done.
 - Disable screen lock and blanking for the session so long steps do not end on a lock screen.
 - A Chinese input method in the guest (ibus or fcitx with pinyin) swallows or rewrites text sent by `xdotool type`. Stop it for the session, or start the terminal with `GTK_IM_MODULE=gtk-im-context-simple XMODIFIERS=@im=none`, and type a test string before the real command. Restore the input method afterwards.

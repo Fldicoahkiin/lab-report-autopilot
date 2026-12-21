@@ -213,6 +213,7 @@ lab-report-autopilot/
 │   │   └── docx-qa.md
 │   ├── scripts/
 │   │   ├── bootstrap_windows.ps1      # Windows 隔离运行时
+│   │   ├── capture_window.ps1         # Windows 单窗口截图
 │   │   ├── init_report.py
 │   │   ├── probe_environment.py
 │   │   └── evidence_manifest.py

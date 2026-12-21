@@ -57,6 +57,7 @@ If two parts of the template conflict, show the conflict to the user before writ
 - If an orphaned signature page remains, reduce only the width of unusually tall screenshots while keeping their text readable.
 - Keep a caption directly after its image and prevent a heading from being stranded at the bottom of a page.
 
+<a id="render-and-inspect"></a>
 ## Render and inspect
 
 Render with the host Agent's document renderer or LibreOffice (`soffice --headless --convert-to pdf`) after every layout-sensitive edit, and inspect every page at 100% zoom.
@@ -66,7 +67,26 @@ Page count and pagination come from the application the template targets. LibreO
 Drive Word from a script on a copy of the deliverable, opened read-only, and close it without saving:
 
 - Windows: `Word.Application` through COM. Set `Visible = $false` and `DisplayAlerts = 0`, open with `Documents.Open(path, $false, $true)`, read `ComputeStatistics(2)` for pages, export with `ExportAsFixedFormat(pdf, 17)`, then `Close($false)` and `Quit()` in a `finally` block.
-- macOS: AppleScript `tell application "Microsoft Word"`, `compute statistics <doc> statistic statistic pages`, and `save as <doc> file name <pdf> file format format PDF`. Word is sandboxed; write the PDF under `~/Library/Containers/com.microsoft.Word/Data/` and move it afterwards.
+- macOS: Word is sandboxed, so put the copy in Word's own folder and export the PDF there; elsewhere Word may stop at a file-access dialog. Then move both files out:
+
+  ```bash
+  D="$HOME/Library/Containers/com.microsoft.Word/Data"
+  cp report.docx "$D/qa-copy.docx"
+  osascript <<EOF
+  with timeout of 90 seconds
+    tell application "Microsoft Word"
+      open file name "$D/qa-copy.docx" read only true
+      set d to document "qa-copy.docx"
+      set n to compute statistics d statistic statistic pages
+      save as d file name "$D/qa-copy.pdf" file format format PDF
+      close document "qa-copy.docx" saving no
+      return n
+    end tell
+  end timeout
+  EOF
+  ```
+
+Close only the copy you opened, and quit Word only if you started it.
 
 A filled field that wraps to an extra line can push a template's spacer paragraphs onto the next page and leave it blank. Remove only those empty spacer paragraphs, keep any page break they carried, record the change in the contract, and re-check in the target application.
 
