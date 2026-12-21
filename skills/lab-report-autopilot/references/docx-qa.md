@@ -37,7 +37,7 @@ If two parts of the template conflict, show the conflict to the user before writ
 - Keep heading levels and numbering consistent with the template.
 - Use editable text for code and commands when the template allows it.
 - Use a monospace font and restrained shading for code only if that treatment already fits the template.
-- Put each screenshot inline, not floating or text-wrapped, in its own centered body-text paragraph with single line spacing and no heading style, at its original aspect ratio. Exact line spacing clips a picture, and a heading style lets Word collapse it.
+- Put each screenshot inline, not floating or text-wrapped, in its own centered paragraph with single line spacing, no first-line indent, and no heading style, at its original aspect ratio. Exact line spacing clips a picture, and a heading style lets Word collapse it.
 - Size terminal and UI screenshots so their text is readable at 100% page zoom.
 - Keep a caption with its figure.
 - Avoid fixed-height rows for screenshots or long prose.
@@ -86,7 +86,7 @@ Inspect the DOCX structure as well as the render:
 
 - section count and A4/Letter geometry match the template;
 - table row/column counts, grid widths, cell margins, and merged-cell patterns match the template;
-- body line spacing and first-line indent equal the format contract;
+- body line spacing and first-line indent equal the format contract, and picture paragraphs are single-spaced with no indent;
 - image count, dimensions, and captions match the evidence plan;
 - page-number fields, headers, footers, and signature blocks remain present;
 - the delivered filename matches the naming rule for the current task, without reusing an unsupported convention from another report.
