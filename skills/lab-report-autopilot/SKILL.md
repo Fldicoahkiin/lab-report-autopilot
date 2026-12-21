@@ -12,6 +12,23 @@ Never invent software output, screenshots, user details, citations, or environme
 
 Never guess, brute-force, or derive passwords, including from student numbers or names. When a VM, guest account, remote host, or application needs credentials, ask the user once for both the account name and the password, then try exactly that pair. Keep credentials out of notes, scripts saved to disk, logs, screenshots, and the report; prefer an SSH key or a temporary `sudoers` rule that is removed when the work ends.
 
+<a id="finished-report"></a>
+## What a finished report is
+
+Take one report through every point below and send its rendered pages to the user before producing the others; then make the rest the same way, carrying over anything the user corrects. Each point is something you can show, not a reminder:
+
+1. **Run first, then write.** A sentence about a result is written after the result exists and you have looked at it. Values, hosts, and tools in the text are the ones your own run used and the figures show, never those of a reference report or of what the result should be. Text drafted before the run is rewritten from what the run showed, or deleted.
+2. **A figure that shows a result is a capture of the real window that produced it.** Real output drawn into a terminal, Burp, Wireshark, or browser look-alike is fabrication, and so is a page staged to resemble the expected result. Capture browser results in a visible browser with its address bar; headless and embedded browsers hide dialogs such as `alert()`.
+3. **The template's own slots are filled in place.** Every label the template leaves open, such as `命令：`, `截图：`, `结论：`, or an empty table cell, holds its answer in the template's own run and paragraph formatting. Never append a separate answer section, and leave everything outside the slots as the template has it, including title styles and drawn lines or shapes.
+4. **Every image was opened before it was inserted** and shows what the sentence beside it claims. An error message, a blank or loading page, or another step's screen does not show a result: fix the run and capture again. Never assign images by file order, and never let two slots or two reports share one image.
+5. **Done means you looked.** Before calling a report finished, reopen the saved DOCX, render it, view every page in this turn, and name what you checked. Counts, regex scans, script messages, and other agents' reports are not checks.
+6. **A correction applies everywhere.** Record each user correction, with how to check it, in one list that every report of the task shares, such as `work/corrections.md`. Apply it to every report of the same kind before replying, and re-check the whole list before each completion claim. It outranks reference reports.
+7. **Private values are masked, not replaced.** Cover them with pixels on a copy of the real capture; never substitute invented addresses, host names, prompts, or results.
+
+When a safety check or the user flags a step as fabricated or deceptive, fix the evidence; never rerun the step under another name or by another route. Delete or move only files this session created, unless the user names them.
+
+To work on several reports in parallel, give each agent one report and a fresh brief with the template, the reference report, the identity-field format, the corrections list, and this standard. Agents that need the same desktop, browser, or VM take turns with it. Check each agent's report on its rendered pages before passing it on.
+
 <a id="set-up"></a>
 ## Set up
 
@@ -114,7 +131,7 @@ Read [evidence-and-screenshots.md](references/evidence-and-screenshots.md) and t
 5. Capture the screen that shows the result; do not capture every click.
 6. Keep original screenshots, packet files, data, and source code unchanged.
 
-Generated diagrams may explain a concept but may not stand in for a real software result. Screenshots used in one report must agree on filenames, addresses, ports, values, and environment.
+Screenshots used in one report must agree on filenames, addresses, ports, values, and environment.
 
 Check the image folder before drafting:
 
@@ -137,7 +154,7 @@ For code, implement only the requested behavior. Do not add unused abstractions,
 
 ## Build and check the DOCX
 
-Use the host agent's document tools when available; otherwise use compatible DOCX tooling and a real renderer. Fill the supplied template in place. Preserve the template paragraph and cell properties while replacing text; rebuilding a cell from plain text may silently remove font hints, line spacing, indents, or pagination settings. Do not reduce a required font size merely to force a long field onto one line. Remove sample text only where the report content replaces it.
+Use the host agent's document tools when available; otherwise use compatible DOCX tooling and a real renderer. Preserve the template paragraph and cell properties while replacing text; rebuilding a cell from plain text may silently remove font hints, line spacing, indents, or pagination settings. Do not reduce a required font size merely to force a long field onto one line. Remove sample text only where the report content replaces it.
 
 Before visual review, compare the finished DOCX with `format-contract.md` and record the measured result for every rule. Count required section lengths from the finished document, not from the draft. Check package structure, sections, margins, table geometry, merged cells, fonts, sizes, line spacing, indents, fields, image count, and source-template hash.
 
