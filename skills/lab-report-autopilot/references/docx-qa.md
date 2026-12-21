@@ -36,7 +36,7 @@ If two parts of the template conflict, show the conflict to the user before writ
 - Write a task-local format contract before assembly. Record paper geometry, section breaks, table layout, Chinese and Latin fonts, exact font sizes, line spacing, paragraph spacing, first-line indent, image widths, caption spacing, page-number fields, signature areas, and final filename.
 - Keep heading levels and numbering consistent with the template.
 - Use editable text for code and commands when the template allows it.
-- Use a monospace font and restrained shading for code only if that treatment already fits the template.
+- Put code in the template's own code box or table when it has one. Elsewhere, code and command lines are left-aligned with no first-line indent and single line spacing; body justification spreads them across the line. Use a monospace font and restrained shading only if that treatment already fits the template.
 - Put each screenshot inline, not floating or text-wrapped, in its own centered paragraph with single line spacing, no first-line indent, and no heading style, at its original aspect ratio. Exact line spacing clips a picture, and a heading style lets Word collapse it.
 - Size terminal and UI screenshots so their text is readable at 100% page zoom.
 - Keep a caption with its figure.
