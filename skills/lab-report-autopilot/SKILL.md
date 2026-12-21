@@ -74,6 +74,7 @@ The command examples in this Skill use POSIX shell syntax. In PowerShell, call t
 Classify each input before writing:
 
 - **Template:** controls sections, fields, page layout, and visual style.
+- **The user's own earlier version:** a report or draft the user already made for this assignment is the starting point; keep its real work and fill what it lacks.
 - **Good reference:** shows useful step length, wording, or screenshot placement.
 - **Reference to match:** a report the user names as the target ("按这个来", "截图和 X 的一样"); its figures become the checklist described below.
 - **Counterexample:** shows problems to avoid.
