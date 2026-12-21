@@ -15,19 +15,19 @@ Never guess, brute-force, or derive passwords, including from student numbers or
 <a id="finished-report"></a>
 ## What a finished report is
 
-Take one report through every point below and send its rendered pages to the user before producing the others; then make the rest the same way, carrying over anything the user corrects. Each point is something you can show, not a reminder:
+Take one report through every point below and show the user its rendered pages in the conversation before producing the others; then make the rest the same way, carrying over anything the user corrects. Each point is something you can show, not a reminder:
 
-1. **Run first, then write.** A sentence about a result is written after the result exists and you have looked at it. Values, hosts, and tools in the text are the ones your own run used and the figures show, never those of a reference report or of what the result should be. Text drafted before the run is rewritten from what the run showed, or deleted.
-2. **A figure that shows a result is a capture of the real window that produced it.** Real output drawn into a terminal, Burp, Wireshark, or browser look-alike is fabrication, and so is a page staged to resemble the expected result. Capture browser results in a visible browser with its address bar; headless and embedded browsers hide dialogs such as `alert()`.
-3. **The template's own slots are filled in place.** Every label the template leaves open, such as `命令：`, `截图：`, `结论：`, or an empty table cell, holds its answer in the template's own run and paragraph formatting. Never append a separate answer section, and leave everything outside the slots as the template has it, including title styles and drawn lines or shapes.
-4. **Every image was opened before it was inserted** and shows what the sentence beside it claims. An error message, a blank or loading page, or another step's screen does not show a result: fix the run and capture again. Never assign images by file order, and never let two slots or two reports share one image.
-5. **Done means you looked.** Before calling a report finished, reopen the saved DOCX, render it, view every page in this turn, and name what you checked. Counts, regex scans, script messages, and other agents' reports are not checks.
-6. **A correction applies everywhere.** Record each user correction, with how to check it, in one list that every report of the task shares, such as `work/corrections.md`. Apply it to every report of the same kind before replying, and re-check the whole list before each completion claim. It outranks reference reports.
-7. **Private values are masked, not replaced.** Cover them with pixels on a copy of the real capture; never substitute invented addresses, host names, prompts, or results.
+1. **Run first, then write.** Write about a result only after it exists and you have looked at it. Its values, hosts, and tools are those your run used and your figures show, never a reference report's or the expected ones. The user's own earlier text stays.
+2. **A result figure is a capture of the window that produced it, as a person at that screen sees it,** including dialogs and the title or address bar; headless and automated captures can drop them. Real output pasted into a look-alike of a program's window, or a page built to print the expected output, is fabrication. When no real capture is possible, put the real output in the slot as text, or tell the user which figure is missing.
+3. **Answers go into the template's own blanks.** Each student blank, such as the name and student-number line, a label like `结论：`, or an empty answer cell, takes its answer in its own run, keeping underline, font, and width; signature, score, and approval fields stay empty. Add no section the user did not ask for, and outside the blanks change only the sample and instruction text that the answers replace. A picture sits inline in its own paragraph with single line spacing, no first-line indent, and no heading style.
+4. **You viewed every image before inserting it,** and it shows what the sentence beside it claims. An unexpected error, a blank or loading page, or another step's screen means the run failed: fix it and capture again. Place each image from its evidence-plan row, never by file order, and use each image once across all reports.
+5. **Done means you looked.** After the last edit, render a copy of the saved DOCX, in Word when the template targets Word and Word is available, and view every page. In each evidence-plan row, note the page and what the image shows, and compare each page with the same page of the template. Script output and other agents' reports support this check; they do not replace it.
+6. **A correction applies everywhere.** Add each user correction, with how to check it, to `work/corrections.md`, which every report of the task shares. Before replying, apply it wherever the same thing occurs in any report, and re-check the whole list before each completion claim. A correction outranks reference reports.
+7. **Private values are masked, not replaced.** Hide them under an opaque box on a copy of the capture, or with `*` in text. A value that must differ is changed in the environment before the run, never edited into an image or the text afterwards.
 
-When a safety check or the user flags a step as fabricated or deceptive, fix the evidence; never rerun the step under another name or by another route. Delete or move only files this session created, unless the user names them.
+When the user or a check calls an artifact fabricated, discard it and never remake it under another name, tool, or route; capture the real result, or tell the user which figure is missing. Delete or move only files this session created, unless the user names them.
 
-To work on several reports in parallel, give each agent one report and a fresh brief with the template, the reference report, the identity-field format, the corrections list, and this standard. Agents that need the same desktop, browser, or VM take turns with it. Check each agent's report on its rendered pages before passing it on.
+After the first report meets this standard, other reports may go to parallel agents, one report each, told to use this Skill and given the template, the reference report, the identity values, and the corrections list. Do point 5 yourself on each returned DOCX.
 
 <a id="set-up"></a>
 ## Set up
@@ -101,7 +101,7 @@ Fill names, student numbers, class, teacher, organization, role, dates, and othe
 
 When the user asks to add figures or sections to a report they already have, keep their existing text, figures, and fields unchanged, insert new content with the paragraph and image properties already used in that report, and match the existing figures' environment: user and host in the shell prompt, terminal theme, software versions, and node names. If the original environment is unavailable, use the closest one and tell the user exactly which visible values differ.
 
-When the user points to a reference report to match ("按这个来", "截图和 X 的一样"), treat the reference as the figure checklist, not a loose example. Unless an explicit requirement from the user, the assignment, or the template sets another count, reproduce for every sub-item the same number of figures covering the same subjects in the same order; when the reference shows two figures for a step (for example the modified input and its result), deliver both. Match subjects, count, and order only: shell prompts, host names, and values stay the user's own, never those of another person's report. Before finishing, walk each sub-item and confirm its figure count and subjects against the reference; a step that silently ends up with fewer figures than the reference is the most common complaint and must be caught here, not by the user.
+When the user points to a reference report to match ("按这个来", "截图和 X 的一样"), treat the reference as the figure checklist, not a loose example. Unless an explicit requirement from the user, the assignment, or the template sets another count, reproduce for every sub-item the same number of figures covering the same subjects in the same order; when the reference shows two figures for a step (for example the modified input and its result), deliver both. Match subjects, count, and order only: shell prompts, host names, and values stay the user's own, never those of another person's report. Before finishing, walk each sub-item and confirm its figure count and subjects against the reference.
 
 Before editing Word, read [docx-qa.md](references/docx-qa.md) and complete the workspace's `format-contract.md`. Read requirements from ordinary paragraphs, table cells, headers, footers, text boxes, content controls, comments, and colored instruction text. Record every stated minimum word count, screenshot count, naming rule, field rule, and formatting rule with its source location.
 
@@ -117,7 +117,7 @@ Read [environment-playbook.md](references/environment-playbook.md), then inspect
 
 Do not assume the author's computer or virtualization product. Follow the operating system and software named by the assignment. For common Chinese university coursework, treat Windows as the main route for Office, PowerShell, SQL Server, eNSP, vendor simulators, and Windows-only teaching software. Use Linux or Kali for Linux networking and security tools. Use macOS natively only when the named software and required screenshots remain equivalent; otherwise use any available Windows or Linux VM, container, WSL, or authorized remote lab.
 
-Desktop control is optional. Use the cheapest route that reaches the software: shell commands first, then application scripting or automation inside a guest, then the host Agent's own computer-use tool if it has one. The playbook's [control routes](references/environment-playbook.md#control-the-desktop) describe each route; never ask the user to install a different Agent only to gain computer use.
+Desktop control is optional. Use the cheapest route that reaches the software and shows the result as a person at the screen sees it: shell commands first, then application scripting or automation inside a guest, then the host Agent's own computer-use tool if it has one. The playbook's [control routes](references/environment-playbook.md#control-the-desktop) describe each route; never ask the user to install a different Agent only to gain computer use.
 
 Keep permission fixes and failed attempts in working notes unless they change the submitted result. Security work must stay inside local labs, course systems, deliberately vulnerable targets, or other authorized systems.
 
@@ -126,11 +126,10 @@ Keep permission fixes and failed attempts in working notes unless they change th
 Read [evidence-and-screenshots.md](references/evidence-and-screenshots.md) and the selected discipline file.
 
 1. Build the smallest setup that satisfies the task.
-2. Run every command and code path that will appear in the report.
-3. After a meaningful GUI action, inspect the fresh application state.
-4. Record the exact inputs, filenames, versions, addresses, frame numbers, and observed values.
-5. Capture the screen that shows the result; do not capture every click.
-6. Keep original screenshots, packet files, data, and source code unchanged.
+2. After a meaningful GUI action, inspect the fresh application state.
+3. Record the exact inputs, filenames, versions, addresses, frame numbers, and observed values.
+4. Capture the screen that shows the result; do not capture every click.
+5. Keep original screenshots, packet files, data, and source code unchanged.
 
 Screenshots used in one report must agree on filenames, addresses, ports, values, and environment.
 
@@ -155,11 +154,11 @@ For code, implement only the requested behavior. Do not add unused abstractions,
 
 ## Build and check the DOCX
 
-Use the host agent's document tools when available; otherwise use compatible DOCX tooling and a real renderer. Preserve the template paragraph and cell properties while replacing text; rebuilding a cell from plain text may silently remove font hints, line spacing, indents, or pagination settings. Do not reduce a required font size merely to force a long field onto one line. Remove sample text only where the report content replaces it.
+Use the host agent's document tools when available; otherwise use compatible DOCX tooling and a real renderer. Do not reduce a required font size merely to force a long field onto one line. Remove sample text only where the report content replaces it.
 
 Before visual review, compare the finished DOCX with `format-contract.md` and record the measured result for every rule. Count required section lengths from the finished document, not from the draft. Check package structure, sections, margins, table geometry, merged cells, fonts, sizes, line spacing, indents, fields, image count, and source-template hash.
 
-Render the latest DOCX and inspect every page at 100%:
+On every rendered page at 100%, check:
 
 - screenshots and captions are readable and aligned;
 - text, tables, and images do not clip or overlap;
@@ -170,4 +169,4 @@ Render the latest DOCX and inspect every page at 100%:
 - the filename follows this assignment's rule;
 - no credentials, private workplace data, or unrelated personal information remain.
 
-When the template targets Microsoft Word and Word is available, open the final DOCX in Word and confirm the page count and first/last pages after the renderer check. Repeat both the structural checks and the render after every layout change. Deliver only the requested files unless the user asks for working material.
+Deliver only the requested files unless the user asks for working material.
