@@ -4,9 +4,11 @@
 
 Fill the workspace's `evidence-plan.md` with one row per planned figure; a claim that needs two figures gets two rows:
 
-| ID | 子项 | 参考图 | 报告结论 | 产生结论的操作 | 画面中必须可见的内容 | 软件/主机 | 图题 | 文件名 | 状态 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| E01 | 4.1 | 参考图 2 | 查询返回 3 条记录 | 执行最终 SELECT | 查询语句、结果网格和行数 | Windows 上的 SSMS | 图1 查询条件及返回结果 | 01-query-result.png | 待执行 |
+| ID | 子项 | 参考图 | 报告结论 | 产生结论的操作 | 画面中必须可见的内容 | 软件/主机 | 图题 | 文件名 | 图中实际内容 | 成品页码 | 状态 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| E01 | 4.1 | 参考图 2 | 查询返回 3 条记录 | 执行最终 SELECT | 查询语句、结果网格和行数 | Windows 上的 SSMS | 图1 查询条件及返回结果 | 01-query-result.png |  |  | 待执行 |
+
+Fill `图中实际内容` from the opened image, not from the command that should have produced it, before the image goes into the report. Fill `成品页码` from the rendered report.
 
 When a reference report sets the pattern, add one row per figure the reference shows, with its sub-item in `子项` and its figure number in `参考图`, so the plan carries the reference's full figure count before capture starts. Reproduce every figure of a multi-figure step, not just the final result. Verify the delivered set against this plan at the end: each sub-item has at least as many figures as the reference, covering the same subjects, unless an explicit requirement sets another count. Leave `参考图` empty when no reference was named.
 
