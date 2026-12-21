@@ -37,7 +37,7 @@ If two parts of the template conflict, show the conflict to the user before writ
 - Keep heading levels and numbering consistent with the template.
 - Use editable text for code and commands when the template allows it.
 - Use a monospace font and restrained shading for code only if that treatment already fits the template.
-- Center screenshots and preserve aspect ratio.
+- Put each screenshot inline, not floating or text-wrapped, in its own centered body-text paragraph with single line spacing and no heading style, at its original aspect ratio. Exact line spacing clips a picture, and a heading style lets Word collapse it.
 - Size terminal and UI screenshots so their text is readable at 100% page zoom.
 - Keep a caption with its figure.
 - Avoid fixed-height rows for screenshots or long prose.
@@ -50,7 +50,7 @@ If two parts of the template conflict, show the conflict to the user before writ
 
 ## Enforce paragraph and figure geometry
 
-- Apply template line spacing as an explicit numeric value. For a template requiring 1.5 line spacing, set `1.5` on body paragraphs and headings covered by that rule.
+- Apply template line spacing as an explicit numeric value. For a template requiring 1.5 line spacing, set `1.5` on body paragraphs and headings covered by that rule, but not on picture paragraphs.
 - Do not use inherited or renderer-dependent defaults for line spacing, first-line indent, paragraph spacing, or figure width.
 - Keep required line spacing when reducing page count.
 - Remove unintended space before and after figures and captions before shrinking a screenshot.

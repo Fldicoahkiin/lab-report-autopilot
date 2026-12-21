@@ -30,7 +30,7 @@ Avoid:
 - tiny two-column figures whose text cannot be read at 100% page zoom;
 - full-desktop captures containing irrelevant messages or personal files;
 - cropped images that hide the command, target, error, or result needed to verify the claim;
-- generated, downloaded, or borrowed images presented as execution evidence.
+- generated, downloaded, or borrowed images presented as execution evidence, including real command output or traffic drawn into an image of a terminal, Burp, Wireshark, or browser window.
 
 <a id="capture-techniques"></a>
 ## Capture techniques
