@@ -42,14 +42,14 @@ Avoid:
 | Where | Tool |
 | --- | --- |
 | macOS host | `screencapture -x -o -l <window-id> out.png`; see [the window ID on macOS](#macos-window-id). The calling process needs Screen Recording permission. |
-| Windows host | `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$SKILL_DIR\scripts\capture_window.ps1" -Title "<part of the title>" -Out out.png`; add `-WithDialogs` when an open dialog or menu is missing from the image |
+| Windows host | `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$SKILL_DIR\scripts\capture_window.ps1" -Title "<part of the title>" -Out out.png`; add `-WithDialogs` when an open dialog is missing from the image. Only the window's own area is captured, so enlarge the window first when the dialog reaches past its edge |
 | Linux guest, X11 | `import -window <id> out.png` (ImageMagick) with the ID from `xdotool search --onlyvisible --class <app>`; `import -window root` for the full guest screen |
 | Linux guest, Wayland | Switch the display manager to Xorg first (`WaylandEnable=false` in GDM) when scripted capture or `xdotool` is needed |
 | Agent computer use | The tool's own screenshot; crop a working copy to the target window |
 
 A capture of a VM window from the host shows the guest frame and its title; a capture from inside the guest shows only guest windows. Use the host capture when the virtualization product or guest name matters, and the guest capture for terminals and applications.
 
-These captures work while the window is behind others. For a page, start a browser window of your own with a temporary profile, so the user's tabs, bookmarks, and account stay out of the picture.
+For a page, open a browser window of your own with a temporary profile (`--user-data-dir=<folder>`), so the user's tabs and bookmarks stay out of the picture. Edge on Windows signs such a profile in to the user's account and shows the photo and email address; add `--inprivate` there.
 
 <a id="macos-window-id"></a>
 #### The window ID on macOS
