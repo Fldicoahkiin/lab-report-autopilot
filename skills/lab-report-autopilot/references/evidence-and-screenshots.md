@@ -49,7 +49,7 @@ Avoid:
 
 A capture of a VM window from the host shows the guest frame and its title; a capture from inside the guest shows only guest windows. Use the host capture when the virtualization product or guest name matters, and the guest capture for terminals and applications.
 
-For a page, open a browser window of your own with a temporary profile (`--user-data-dir=<folder>`), so the user's tabs and bookmarks stay out of the picture. Edge on Windows signs such a profile in to the user's account and shows the photo and email address; add `--inprivate` there.
+For a page, open a browser window of your own with a temporary profile (`--user-data-dir=<folder>`), so the user's tabs and bookmarks stay out of the picture. Edge on Windows signs such a profile in to the user's account and shows the photo and email address; add `--inprivate` there. When a browser on macOS cannot reach a VM's address that `curl` reaches, it lacks the Local Network permission; open the page in the guest's own browser.
 
 <a id="macos-window-id"></a>
 #### The window ID on macOS
@@ -92,11 +92,12 @@ for w in CGWindowListCopyWindowInfo([.optionAll], kCGNullWindowID) as! [[String:
 ### Wait for the result before capturing
 
 - Detect completion from the program, not from a fixed sleep: a marker file written after the command, the returning prompt, or the absence of the process.
-- `pgrep -f pattern` run over SSH also matches the SSH command line that contains `pattern`. Use `pgrep -x name`, a narrower pattern, or a marker file.
+- `pgrep -f pattern` and `pkill -f pattern` also match the shell or SSH command line that contains `pattern`. Use `-x name`, a saved PID, or a marker file.
 - After a GUI action, capture once to confirm the state changed before capturing the figure.
 
 ### Drive GUI programs reliably
 
+- Before each batch of simulated typing or clicks, check that the active window is one you opened, and stop when it is not. A new window does not always take the focus, and the keys then go to whatever the user has open.
 - Some programs act only on the selected object; Tk-based tools such as MiniEdit open a node's Properties only after the node is left-clicked first.
 - Menus need the pointer to move onto the item before the click registers. Take a screenshot of the open menu to locate the item instead of guessing offsets from another menu.
 - Programs started with `sudo` need the display variables: `sudo -E` keeps `DISPLAY` and `XAUTHORITY`.
